@@ -1,0 +1,262 @@
+.game-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #e0e0e0;
+  background-color: #1a1a1a;
+  min-height: 100vh;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #333;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+}
+
+header h1 {
+  margin: 0;
+  color: #4db8ff;
+  font-size: 2em;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.stats {
+  display: flex;
+  gap: 15px;
+}
+
+.stats span {
+  background: #2d2d2d;
+  padding: 8px 15px;
+  border-radius: 4px;
+  font-weight: bold;
+  border: 1px solid #444;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 3fr 1.5fr;
+  gap: 30px;
+}
+
+.left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.phase-display {
+  background: #262626;
+  padding: 40px;
+  border-radius: 12px;
+  text-align: center;
+  border: 2px solid #4db8ff;
+  box-shadow: 0 0 20px rgba(77, 184, 255, 0.1);
+}
+
+.phase-display h2 {
+  margin-top: 0;
+  color: #ffcc00;
+  font-size: 1.8em;
+  text-transform: uppercase;
+}
+
+.roll-display {
+  margin-top: 15px;
+  font-size: 1.2em;
+  color: #4dff4d;
+  font-weight: bold;
+}
+
+.enemy-fleet {
+  background: #331a1a;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #ff4d4d;
+}
+
+.enemies-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.enemy-card {
+  background: #4a1a1a;
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px solid #ff4d4d;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.enemy-type {
+  font-weight: bold;
+  color: #ff4d4d;
+}
+
+.hp-bar {
+  height: 6px;
+  background: #222;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.hp-fill {
+  height: 100%;
+  background: #ff4d4d;
+  transition: width 0.3s ease;
+}
+
+.repair-controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.systems-grid, .pilots-list {
+  background: #222;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #333;
+}
+
+.systems-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.system-card {
+  background: #2d2d2d;
+  padding: 15px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid #444;
+}
+
+.system-card.inop {
+  border-color: #ff4d4d;
+  background: #3d1a1a;
+}
+
+.sys-name {
+  font-weight: bold;
+  font-size: 0.9em;
+  color: #aaa;
+}
+
+.sys-status {
+  font-size: 1.1em;
+  color: #4dff4d;
+}
+
+.inop .sys-status {
+  color: #ff4d4d;
+}
+
+.pilots-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.pilot-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  background: #2d2d2d;
+  padding: 10px 15px;
+  border-radius: 4px;
+  border-left: 4px solid #4db8ff;
+}
+
+.status-good { color: #4dff4d; }
+.status-bad { color: #ff4d4d; }
+
+.log {
+  background: #121212;
+  padding: 20px;
+  border-radius: 8px;
+  height: 80vh;
+  overflow-y: auto;
+  border: 1px solid #333;
+}
+
+.log h3 {
+  margin-top: 0;
+  border-bottom: 2px solid #333;
+  padding-bottom: 15px;
+  color: #4db8ff;
+}
+
+.log ul {
+  list-style: none;
+  padding: 0;
+}
+
+.log li {
+  margin-bottom: 12px;
+  font-size: 0.95em;
+  padding: 8px 12px;
+  border-left: 4px solid #666;
+  background: #1a1a1a;
+  line-height: 1.4;
+}
+
+.log li.info { border-left-color: #4db8ff; }
+.log li.combat { border-left-color: #ff4d4d; }
+.log li.reward { border-left-color: #4dff4d; }
+.log li.danger { border-left-color: #ffa500; }
+
+.controls {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #333;
+  display: flex;
+  justify-content: flex-end;
+}
+
+button {
+  background-color: #4db8ff;
+  color: #1a1a1a;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.1em;
+  transition: all 0.2s;
+  text-transform: uppercase;
+}
+
+button:hover {
+  background-color: #3399ff;
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.reset-btn {
+  background-color: #333;
+  color: #888;
+  font-size: 0.8em;
+}
+
+.reset-btn:hover {
+  background-color: #ff4d4d;
+  color: white;
+}
