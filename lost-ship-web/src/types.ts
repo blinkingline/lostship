@@ -9,6 +9,12 @@ export type PilotStatus = 'Healthy' | 'Injured' | 'KIA';
 export type ScoutStatus = 'Healthy' | '50%' | 'Inoperable' | 'Destroyed';
 export type SystemStatus = '100%' | '66%' | '33%' | 'INOP.';
 
+export interface Recruit {
+  id: string;
+  name: string;
+  leapsRemaining: number;
+}
+
 export interface Pilot {
   id: string;
   name: string;
@@ -67,8 +73,16 @@ export interface GameState {
   parts: number;
   leaps: number;
   bScore: number;
+  gameOutcome: 'WIN' | 'LOSS' | null;
+  gameOverMessage: string;
+  gravityWellActive: boolean;
   hull: number;
   maxHull: number;
+  hullUpgraded: boolean;
+  alienHomeWorld: boolean;
+  freeUpgradeAvailable: boolean;
+  miningLaserKills: number;
+  recruits: Recruit[];
   systems: {
     engines: ShipSystem;
     miningLaser: ShipSystem;
@@ -82,6 +96,6 @@ export interface GameState {
   currentThreat: EnemyShip[];
   combatRound: number;
   log: LogEntry[];
-  lastRolls: number[]; // Track the most recent dice rolls
-  pendingAction: boolean; // UI flag to show if a roll is needed
+  lastRolls: number[];
+  pendingAction: boolean;
 }
