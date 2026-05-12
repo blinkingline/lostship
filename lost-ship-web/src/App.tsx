@@ -42,6 +42,7 @@ function scoutBarColor(status: string): string {
 function App() {
   const { state, dispatch } = useGame();
   const [setupName, setSetupName] = useState('USS Empathy');
+  const [mobileTab, setMobileTab] = useState<'dashboard' | 'action' | 'log'>('action');
 
   // ── SETUP SCREEN ──
   if (state.phase === 'SETUP') {
@@ -260,8 +261,8 @@ function App() {
     <div className="game-container">
       <div className="main-area">
 
-        {/* ── LEFT: DASHBOARD (65%) ── */}
-        <div className="dashboard">
+        {/* ── LEFT: DASHBOARD (45%) ── */}
+        <div className={`dashboard${mobileTab !== 'dashboard' ? ' mobile-hidden' : ''}`}>
 
           {/* Ship banner */}
           <div className="ship-banner">
@@ -409,7 +410,7 @@ function App() {
         </div>
 
         {/* ── MIDDLE: ACTION PANE ── */}
-        <div className="action-pane">
+        <div className={`action-pane${mobileTab !== 'action' ? ' mobile-hidden' : ''}`}>
             <div className="pane-header">
               <div className="pane-phase-pip" />
               <span className="pane-phase-name">{state.phase.replace('_', ' ')}</span>
@@ -469,7 +470,7 @@ function App() {
           </div>
 
         {/* ── RIGHT: MISSION LOG ── */}
-        <section className="log">
+        <section className={`log${mobileTab !== 'log' ? ' mobile-hidden' : ''}`}>
           <div className="section-header log-header">Mission Log</div>
           <ul>
             {[...state.log].reverse().map(entry => (
@@ -481,6 +482,22 @@ function App() {
           </ul>
         </section>
       </div>
+
+      {/* ── MOBILE TAB BAR ── */}
+      <nav className="mobile-tabs">
+        <button className={`mobile-tab${mobileTab === 'dashboard' ? ' active' : ''}`} onClick={() => setMobileTab('dashboard')}>
+          <span className="mobile-tab-icon">⚙</span>
+          <span>Ship</span>
+        </button>
+        <button className={`mobile-tab${mobileTab === 'action' ? ' active' : ''}`} onClick={() => setMobileTab('action')}>
+          <span className="mobile-tab-icon">◎</span>
+          <span>{state.phase.replace('_', ' ')}</span>
+        </button>
+        <button className={`mobile-tab${mobileTab === 'log' ? ' active' : ''}`} onClick={() => setMobileTab('log')}>
+          <span className="mobile-tab-icon">≡</span>
+          <span>Log</span>
+        </button>
+      </nav>
     </div>
   );
 }

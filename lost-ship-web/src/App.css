@@ -861,3 +861,140 @@ button.btn-danger:hover {
   color: #7dd4ff;
   box-shadow: 0 0 20px rgba(77,184,255,0.4);
 }
+
+/* ═══════════════════════════════════════════
+   MOBILE TAB BAR (hidden on desktop)
+═══════════════════════════════════════════ */
+.mobile-tabs {
+  display: none;
+}
+
+/* ═══════════════════════════════════════════
+   MOBILE RESPONSIVE  (≤768px)
+═══════════════════════════════════════════ */
+@media (max-width: 768px) {
+
+  body { overflow: hidden; }
+
+  .game-container {
+    padding-bottom: 56px; /* room for tab bar */
+  }
+
+  /* Collapse to single column */
+  .main-area {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+  }
+
+  /* All panels occupy the same cell; only the visible one shows */
+  .dashboard, .action-pane, .log {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .mobile-hidden {
+    display: none !important;
+  }
+
+  /* ── Ship banner ── */
+  .ship-image-wrap {
+    width: 28%;
+    padding: 8px;
+  }
+
+  .ship-image {
+    max-height: 70px;
+  }
+
+  .ship-name {
+    font-size: 0.92em;
+    letter-spacing: 2px;
+  }
+
+  .ship-stats {
+    gap: 8px 14px;
+  }
+
+  /* ── Modules ── */
+  .module-row {
+    grid-template-columns: 72px 44px 1fr;
+    padding: 5px 10px;
+    gap: 6px;
+  }
+
+  .module-name { font-size: 0.74em; }
+
+  /* ── Scout / Roster rows ── */
+  .scout-row {
+    grid-template-columns: 54px 1fr 60px 1fr;
+    padding: 4px 10px;
+    gap: 6px;
+  }
+
+  .roster-row {
+    padding: 4px 10px;
+    gap: 5px;
+  }
+
+  /* ── Action pane ── */
+  .pane-action {
+    padding: 16px 12px;
+  }
+
+  /* ── Repair panel ── */
+  .repair-row { font-size: 0.78em; }
+
+  /* ── Mobile tab bar ── */
+  .mobile-tabs {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    background: #050a0f;
+    border-top: 1px solid #1a3a52;
+    box-shadow: 0 -2px 12px rgba(0,0,0,0.5);
+    z-index: 200;
+  }
+
+  .mobile-tab {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    background: transparent;
+    border: none;
+    color: #2a5a72;
+    font-size: 0.6em;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: color 0.15s;
+    padding: 0;
+  }
+
+  .mobile-tab.active {
+    color: #4db8ff;
+  }
+
+  .mobile-tab-icon {
+    font-size: 1.5em;
+    line-height: 1;
+  }
+
+  /* ── Setup screen ── */
+  .setup-box {
+    width: calc(100% - 32px);
+    padding: 36px 24px;
+  }
+
+  /* ── End screen ── */
+  .end-screen {
+    margin: 16px;
+    padding: 28px 20px;
+  }
+}
