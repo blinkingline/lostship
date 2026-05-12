@@ -185,6 +185,45 @@ function App() {
           </div>
         )}
 
+        {(() => {
+          const unassignedScouts = state.scouts.filter(s => s.status !== 'Destroyed' && !s.pilotId);
+          const assignedPilotIds = new Set(
+            state.scouts.filter(s => s.status !== 'Destroyed' && s.pilotId).map(s => s.pilotId!)
+          );
+          const availablePilots = state.pilots.filter(p => p.status !== 'KIA' && !assignedPilotIds.has(p.id));
+          if (unassignedScouts.length === 0) return null;
+          return (
+            <div className="repair-section">
+              <h4>Assign Pilots</h4>
+              {unassignedScouts.map(scout => (
+                <div key={scout.id} className="repair-row">
+                  <span>{scout.name} — needs pilot</span>
+                  {availablePilots.length > 0 ? (
+                    <select
+                      className="pilot-select"
+                      defaultValue=""
+                      onChange={e => {
+                        if (e.target.value) {
+                          dispatch({ type: 'ASSIGN_PILOT', payload: { scoutId: scout.id, pilotId: e.target.value } });
+                        }
+                      }}
+                    >
+                      <option value="">— select —</option>
+                      {availablePilots.map(p => (
+                        <option key={p.id} value={p.id}>
+                          {RANK_ICON[p.rank]} {p.name}{p.status !== 'Healthy' ? ` (${p.status})` : ''}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    <span className="repair-note">No pilots available</span>
+                  )}
+                </div>
+              ))}
+            </div>
+          );
+        })()}
+
         {(inopScouts.length > 0 || destroyedScouts.length > 0) && (
           <div className="repair-section">
             <h4>Scout Repairs</h4>

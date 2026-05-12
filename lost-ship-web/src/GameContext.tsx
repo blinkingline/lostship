@@ -100,6 +100,8 @@ function resolveAnomaly(state: GameState, scanRoll1: number, scanRoll2: number, 
         rogueScout.status = 'Destroyed';
         addLog(`${pilot.name} made ${runs} attack run(s) — ${hits} hull damage. Scout destroyed.`);
       } else {
+        const orphan = newScouts.find(s => s.pilotId === pilot.id && s.status !== 'Destroyed');
+        if (orphan) orphan.pilotId = null;
         addLog(`${pilot.name} found no operable scout.`);
       }
       pilot.status = 'KIA';
@@ -129,6 +131,8 @@ function resolveAnomaly(state: GameState, scanRoll1: number, scanRoll2: number, 
       const pilot = pickRandom(alivePilots);
       if (!pilot) { addLog('Away Mission — no pilots to affect.', 'info'); break; }
       pilot.status = 'KIA';
+      const orphan = newScouts.find(s => s.pilotId === pilot.id && s.status !== 'Destroyed');
+      if (orphan) orphan.pilotId = null;
       addLog(`AWAY MISSION: ${pilot.name} did not return.`);
       addRecruit();
       break;
@@ -301,6 +305,7 @@ type Action =
   | { type: 'UPGRADE_SYSTEM'; payload: { systemKey: string } }
   | { type: 'FREE_UPGRADE_SYSTEM'; payload: { systemKey: string } }
   | { type: 'UPGRADE_HULL' }
+  | { type: 'ASSIGN_PILOT'; payload: { scoutId: number; pilotId: string } }
   | { type: 'RESET_GAME' };
 
 function gameReducer(state: GameState, action: Action): GameState {
@@ -583,6 +588,8 @@ function gameReducer(state: GameState, action: Action): GameState {
 
       const killPilot = (pilot: typeof newPilots[0]) => {
         pilot.status = 'KIA';
+        const orphan = newScouts.find(s => s.pilotId === pilot.id && s.status !== 'Destroyed');
+        if (orphan) orphan.pilotId = null;
         const name = generateRecruitName(allTakenNames);
         allTakenNames.push(name);
         newRecruits.push({ id: `recruit-${Date.now()}-${newRecruits.length}`, name, leapsRemaining: 2 });
@@ -1065,6 +1072,24 @@ function gameReducer(state: GameState, action: Action): GameState {
           id: Date.now().toString(), timestamp: Date.now(),
           message: `Free upgrade applied to ${sys.name}!`,
           type: 'reward'
+        }]
+      };
+    }
+
+    case 'ASSIGN_PILOT': {
+      const { scoutId, pilotId } = action.payload;
+      const scout = state.scouts.find(s => s.id === scoutId);
+      const pilot = state.pilots.find(p => p.id === pilotId);
+      if (!scout || !pilot || scout.status === 'Destroyed' || pilot.status === 'KIA') return state;
+      return {
+        ...state,
+        scouts: state.scouts.map(s =>
+          s.id === scoutId ? { ...s, pilotId } : s
+        ),
+        log: [...state.log, {
+          id: Date.now().toString(), timestamp: Date.now(),
+          message: `${pilot.name} assigned to ${scout.name}.`,
+          type: 'info'
         }]
       };
     }

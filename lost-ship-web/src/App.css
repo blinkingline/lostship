@@ -386,6 +386,27 @@ body {
 
 .repair-row-btns { display: flex; gap: 4px; }
 
+.pilot-select {
+  background: #0f1e2a;
+  color: #4a9ab8;
+  border: 1px solid #1a3a52;
+  border-radius: 3px;
+  padding: 3px 6px;
+  font-size: 0.72em;
+  font-weight: bold;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.pilot-select:focus { border-color: #4db8ff; }
+
+.repair-note {
+  font-size: 0.72em;
+  color: #3a5a6a;
+  font-style: italic;
+}
+
 /* ═══════════════════════════════════════════
    MIDDLE: ACTION PANE
 ═══════════════════════════════════════════ */
