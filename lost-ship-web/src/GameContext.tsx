@@ -33,9 +33,6 @@ function shuffle<T>(arr: T[]): T[] {
   return a;
 }
 
-// Keep RECRUIT_NAMES as alias so existing recruit-generation code still works
-const RECRUIT_NAMES = PILOT_NAMES;
-
 function generateRecruitName(taken: string[]): string {
   const available = PILOT_NAMES.filter(n => !taken.includes(n));
   if (available.length > 0) return available[Math.floor(Math.random() * available.length)];
