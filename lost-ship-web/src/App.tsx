@@ -103,6 +103,9 @@ function App() {
             <button className="btn-play-again" onClick={() => dispatch({ type: 'RESET_GAME' })}>
               Play Again
             </button>
+            <button className="btn-play-again" style={{ marginLeft: 8 }} onClick={() => { window.location.href = 'https://games.geeb.us'; }}>
+              ← Back to Games Hub
+            </button>
           </div>
         </div>
       </div>
