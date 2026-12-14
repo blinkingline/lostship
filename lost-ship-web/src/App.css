@@ -5,7 +5,6 @@
 
 body {
   margin: 0;
-  background: #f1f3f5;
   overflow: hidden;
 }
 
@@ -14,16 +13,13 @@ body {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: var(--font);
   color: #1f2832;
-  background-color: #f1f3f5;
-  background-image: radial-gradient(rgba(0, 107, 178, 0.04) 1px, transparent 1px);
-  background-size: 32px 32px;
   position: relative;
 }
 
 .game-container::after {
-  content: '';
+  content: none;
   position: fixed;
   inset: 0;
   background: repeating-linear-gradient(
@@ -1022,3 +1018,17 @@ button.btn-danger:hover {
 
 /* shared light theme */
 body { background: linear-gradient(#dcebef, var(--bg) 35%, #dde6c9) fixed; color: var(--ink); }
+
+/* ---- geeb.us look: hub buttons (gold = main action) ---- */
+.action-btn, .btn-play-again, button.btn-sm, .reset-btn {
+  font-family: var(--font); font-weight: 650; text-transform: none; letter-spacing: 0; animation: none;
+  background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 10px; box-shadow: 0 3px 0 var(--ink); }
+.action-btn, .btn-play-again { background: var(--gold); font-size: 1em; }
+.action-btn:hover, .btn-play-again:hover, button.btn-sm:hover:not(:disabled), .reset-btn:hover { background: #fff; color: var(--ink); border-color: var(--ink); filter: brightness(1.05); transform: none; }
+.action-btn:hover, .btn-play-again:hover { background: var(--gold); }
+.action-btn:active, .btn-play-again:active, button.btn-sm:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+button.btn-sm { font-size: .8rem; padding: 3px 10px; border-radius: 8px; }
+button.btn-sm:disabled { opacity: .45; box-shadow: 0 3px 0 var(--ink-soft); }
+button.btn-free { background: var(--good) !important; color: #fff !important; border-color: var(--ink) !important; }
+button.btn-danger { background: var(--bad) !important; color: #fff !important; border-color: var(--ink) !important; }
+button.btn-danger:hover, button.btn-free:hover { filter: brightness(1.08); }
