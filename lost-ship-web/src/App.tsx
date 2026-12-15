@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { reportSolo } from './vendor/geebkit/client'
+import { SoloBgg } from './SoloBgg'
 import { useGame } from './GameContext'
 import './App.css'
 
@@ -45,11 +46,12 @@ const HUB = location.hostname.endsWith('geeb.us') ? 'https://games.geeb.us' : ''
 function App() {
   const { state, dispatch } = useGame();
   const reported = useRef(false);
+  const [soloId, setSoloId] = useState(''); // the hub's id for the finished run, for the BGG button
   useEffect(() => { // tell the hub once when a run ends, so a signed-in player gets the result by email
-    if (state.phase !== 'JOURNEY_END') { reported.current = false; return; }
+    if (state.phase !== 'JOURNEY_END') { reported.current = false; setSoloId(''); return; }
     if (reported.current) return;
     reported.current = true;
-    reportSolo(HUB, { game: 'lostship', outcome: state.gameOutcome === 'WIN' ? 'won' : 'lost', detail: `${state.gameOutcome === 'WIN' ? 'Mission accomplished' : 'Ship lost'} after ${state.leaps} leaps. ${state.gameOverMessage}` });
+    setSoloId(reportSolo(HUB, { game: 'lostship', outcome: state.gameOutcome === 'WIN' ? 'won' : 'lost', detail: `${state.gameOutcome === 'WIN' ? 'Mission accomplished' : 'Ship lost'} after ${state.leaps} leaps. ${state.gameOverMessage}` }));
   }, [state.phase]);
   const [setupName, setSetupName] = useState('USS Empathy');
   const [mobileTab, setMobileTab] = useState<'dashboard' | 'action' | 'log'>('action');
@@ -110,6 +112,7 @@ function App() {
               <div className="end-stat"><span>Pilots Lost</span><strong>{pilotsLost}</strong></div>
               <div className="end-stat"><span>B-Score</span><strong>{state.bScore}</strong></div>
             </div>
+            <div style={{ marginBottom: 8 }}><SoloBgg game="lostship" id={soloId} objectId={303542} summary={`Lost Ship, played solo. ${state.gameOutcome === 'WIN' ? 'Mission accomplished' : 'Ship lost'} after ${state.leaps} leaps.`} /></div>
             <button className="btn-play-again" onClick={() => dispatch({ type: 'RESET_GAME' })}>
               Play Again
             </button>
